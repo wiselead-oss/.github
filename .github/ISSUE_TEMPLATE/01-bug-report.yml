@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        This is the org-wide default form, used by repos that don't define their own. If the repo you're filing against has its own set of forms, use those — they ask better questions than this one can.
+        This is the org-wide default form, used by repos that don't define their own. If the repo you're filing against has its own set of forms, use those — they ask more targeted questions than this one can.
 
-        **If the app deleted, disabled or changed something on your machine and left it that way, say so in the first line.** That class of bug is triaged ahead of everything else, and some repos have a dedicated form for it.
+        **If the app deleted, disabled, or changed something on your machine and left it that way, say so in the first line.** That class of bug is triaged ahead of everything else, and several repos have a dedicated form for it.
 
   - type: textarea
     id: what-happened
@@ -26,8 +26,8 @@ body:
         1. Open the app
         2. Go to Settings
         3. Turn on <the thing>
-        4. Unplug the laptop
-        5. Nothing happens, and the tray icon stops updating
+        4. Trigger the action
+        5. Describe the actual result
     validations:
       required: true
 
@@ -35,23 +35,25 @@ body:
     id: os
     attributes:
       label: Operating system and version
-      placeholder: Windows 11 24H2 / macOS 15.2
+      placeholder: Windows 11 24H2 / macOS 15.2 / Ubuntu 24.04 / Android 15 / iOS 18
     validations:
       required: true
 
   - type: input
     id: hardware
     attributes:
-      label: Machine
-      description: Model, and any hardware the feature depends on. Skip it if the bug clearly has nothing to do with the hardware.
+      label: Device / hardware
+      description: Model and any hardware the feature depends on (e.g. GPU, display). Skip if the bug clearly isn't hardware-related.
       placeholder: Lenovo Legion 5 Pro, RTX 3070 Ti + Radeon 680M
+    validations:
+      required: false
 
   - type: input
     id: version
     attributes:
       label: App version
       description: Usually on the About screen, or in the tray menu.
-      placeholder: 0.1.0
+      placeholder: 0.4.0
     validations:
       required: true
 
@@ -60,7 +62,8 @@ body:
     attributes:
       label: How you installed it
       options:
-        - The installer from Releases
+        - Official release / installer
+        - Package manager
         - Built from source
     validations:
       required: true
@@ -76,5 +79,5 @@ body:
   - type: textarea
     id: extra
     attributes:
-      label: Screenshots, logs or error text
+      label: Screenshots, logs, or error text
       description: For a crash, the error text matters more than a description of it. Paste it as text rather than a screenshot where you can — pasted text is searchable, a screenshot isn't.

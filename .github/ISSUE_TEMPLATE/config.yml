@@ -2,6 +2,9 @@
 # completely, including these contact links — so a repo that adds a config to point at its own
 # Discussions needs to carry the security link across too.
 #
+# Note for org owners: enable organization-level Discussions in GitHub org settings so the
+# Discussions link below resolves cleanly.
+#
 # Blank issues stay on deliberately. Two forms cannot cover everything, and a report filed in the
 # wrong shape is better than one that never gets filed.
 blank_issues_enabled: true
@@ -9,8 +12,12 @@ blank_issues_enabled: true
 contact_links:
   - name: Question or general discussion
     url: https://github.com/orgs/wiselead-oss/discussions
-    about: Not sure whether something is a bug? Ask here first — no template to fill in. (Needs org-level Discussions turned on in org settings; until then this link 404s.)
+    about: Not sure whether something is a bug? Ask here first — no template to fill in.
+
+  - name: Support & help guide
+    url: https://github.com/wiselead-oss/.github/blob/main/SUPPORT.md
+    about: Not sure where to file or what details to include? Start here.
 
   - name: Security vulnerability
     url: https://github.com/wiselead-oss/.github/blob/main/SECURITY.md
-    about: Please don't open a public issue for these. This explains where to send it instead.
+    about: Please don't open a public issue for these. Read how to report privately instead.

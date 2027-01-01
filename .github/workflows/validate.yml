@@ -1,0 +1,87 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate templates and org files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Ensure PyYAML is available
+        run: python3 -c "import yaml" 2>/dev/null || python3 -m pip install --break-system-packages --quiet pyyaml
+
+      - name: Validate YAML, JSON, and required OSS files
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import yaml
+
+          root = pathlib.Path(".")
+          errors = []
+
+          required_files = [
+              "LICENSE",
+              "README.md",
+              "CODE_OF_CONDUCT.md",
+              "CONTRIBUTING.md",
+              "GOVERNANCE.md",
+              "SECURITY.md",
+              "SUPPORT.md",
+              "TRADEMARKS.md",
+              "profile/README.md",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/dependabot.yml",
+              ".github/workflows/pr-guardian.yml",
+          ]
+          for rel in required_files:
+              path = root / rel
+              if not path.is_file() or path.stat().st_size == 0:
+                  errors.append(f"Missing or empty required OSS file: {rel}")
+
+          for path in sorted(root.rglob("*.yml")) + sorted(root.rglob("*.yaml")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as fh:
+                      yaml.safe_load(fh)
+              except Exception as exc:
+                  errors.append(f"Invalid YAML in {path}: {exc}")
+
+          for path in sorted(root.rglob("*.json")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as fh:
+                      data = json.load(fh)
+              except Exception as exc:
+                  errors.append(f"Invalid JSON in {path}: {exc}")
+                  continue
+
+              if path.name.endswith(".properties.json"):
+                  for field in ("name", "description", "iconName"):
+                      if not data.get(field):
+                          errors.append(f"Missing required '{field}' in {path}")
+                  sibling_yml = path.with_name(path.name.removesuffix(".properties.json") + ".yml")
+                  if not sibling_yml.is_file():
+                      errors.append(f"No matching workflow template {sibling_yml} for {path}")
+
+          if errors:
+              for err in errors:
+                  print(f"::error::{err}", file=sys.stderr)
+              sys.exit(1)
+
+          print("All YAML, JSON, workflow templates, and required OSS files are valid.")
+          PY

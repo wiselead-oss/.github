@@ -1,32 +1,33 @@
 # Getting help
 
-There's one maintainer here, so the fastest route depends on what you've actually got.
+Projects in [`wiselead-oss`](https://github.com/wiselead-oss) are maintained by volunteers in
+evenings and weekends, so picking the right channel gets you the fastest answer.
 
-**Something is broken** — open an issue on that repo. The bug forms ask for the OS, the app
-version and the machine because those three answers decide whether a report is reproducible or a
-dead end. A crash pasted as text is worth more than a screenshot of it.
+## Where to go
 
-**Something the app did to your machine and didn't undo** — file it as a bug straight away rather
-than working out whether it's "really" a bug first. Several repos have a dedicated form for this
-class of thing (deleted the wrong file, left hardware disabled, changed a setting and didn't put
-it back) and it jumps the queue.
+| What you need | Best place |
+| --- | --- |
+| **Something is broken or crashed** | Open an issue on that repository. Include your OS, app version, and hardware — pasting crash text is much more useful than a screenshot. |
+| **The app changed or deleted something and didn't undo it** | Open a bug issue straight away. Several repos have a dedicated form for unsafe deletion or stranded hardware, and those jump the queue. |
+| **A question, setup help, or you're unsure it's a bug** | Start a thread in GitHub Discussions (on the repo or the [org Discussions](https://github.com/orgs/wiselead-oss/discussions)), or open a blank issue. Blank issues stay enabled on purpose — a report in the wrong shape beats one never filed. |
+| **A feature idea** | Open a feature request on the repo. Describe the problem costing you real time rather than just the solution you imagined. |
+| **A security vulnerability** | Follow [SECURITY.md](SECURITY.md) — please do not open a public issue. |
+| **Hardware we don't own** | Compatibility reports are genuinely valuable. Name your laptop model, GPU, or OS version up front so the next person on that hardware finds it too. |
 
-**A question, or you're not sure it's a bug** — Discussions on the repo, or a blank issue. Blank
-issues are deliberately left enabled everywhere. A report filed in the wrong shape is much better
-than one that never gets filed.
+## Project issue trackers
 
-**You want the tool to do something new** — the feature form. It asks what problem you have rather
-than what feature you want, and that isn't a formality: these tools are free with no paid tier and
-deliberately small, so the argument that works is that something costs you real time.
-
-**You found a vulnerability** — [SECURITY.md](SECURITY.md). Not a public issue.
-
-**Hardware I don't own** — reports are still welcome, and genuinely useful. Say up front which
-machine, GPU or peripheral you're on. A "this doesn't work on X" that I can't reproduce is still
-worth having on record, because the next person on X will find it.
+- **PC Cleaner:** [Issues](https://github.com/wiselead-oss/pc-cleaner/issues) · [Releases](https://github.com/wiselead-oss/pc-cleaner/releases)
+- **Power Helper:** [Issues](https://github.com/wiselead-oss/power-helper/issues) · [Releases](https://github.com/wiselead-oss/power-helper/releases)
+- **Remote Terminal:** [Issues](https://github.com/wiselead-oss/remote-terminal/issues) *(in development)*
+- **Productive Desktop:** [Issues](https://github.com/wiselead-oss/productive-desktop/issues) *(in development)*
+- **Org-wide policies & templates:** [`.github` Issues](https://github.com/wiselead-oss/.github/issues)
 
 ## What to expect
 
-Best effort, in evenings and weekends. Data-loss and security reports get looked at first,
-then bugs, then features. If something's been sitting untouched for a couple of weeks, a nudge on
-the thread is welcome rather than rude.
+Best-effort support from volunteer maintainers. Priority order:
+
+1. Security reports and data-loss / stranded-hardware bugs
+2. Reproducible functional bugs
+3. Feature requests and general questions
+
+If a thread has sat untouched for a couple of weeks, a polite nudge is welcome rather than rude.

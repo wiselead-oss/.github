@@ -1,67 +1,101 @@
 # `.github`
 
-Org-wide defaults for [`wiselead-oss`](https://github.com/wiselead-oss). Nothing here is an
-application — it's the profile page, the fallback issue and PR templates, the community health
-files, and the shared CI that the tool repos call.
+Organization-wide defaults, governance, community health files, and shared CI for
+[`wiselead-oss`](https://github.com/wiselead-oss) — the open-source home of
+[WiseLead Solutions](https://wiselead.solutions).
+
+Nothing here is an end-user application: this repository holds the public organization profile,
+fallback issue and pull request templates, shared governance and security policies, starter
+workflow templates, and the reusable workflows called by our project repositories.
+
+## Repositories in `wiselead-oss`
+
+| Repository | Status | Platforms | Licence | Description |
+| --- | --- | --- | --- | --- |
+| [`pc-cleaner`](https://github.com/wiselead-oss/pc-cleaner) | Public · Released | Windows, macOS, Linux *(in progress)* | Apache-2.0 | Free, no-paywall system cleanup utility (junk & dev caches, duplicates, large files, startup manager) |
+| [`power-helper`](https://github.com/wiselead-oss/power-helper) | Public · Released | Windows, macOS | MIT | Laptop power manager (Optimus dGPU toggle, live tray battery status, power plans, Lenovo conservation mode, refresh rate & brightness lock) |
+| [`remote-terminal`](https://github.com/wiselead-oss/remote-terminal) | Incubating | Windows, macOS, Android, iOS | TBD | Cross-platform .NET MAUI interactive SSH client with keychain storage, host-key verification, and audited admin elevation transcripts |
+| [`productive-desktop`](https://github.com/wiselead-oss/productive-desktop) | Incubating | Windows *(macOS planned)* | TBD | Personal productivity dashboard on your desktop wallpaper (calendar, tasks, Slack DMs) with hemisphere-aware seasonal themes |
+| [`.github`](https://github.com/wiselead-oss/.github) | Public · Infrastructure | — | Apache-2.0 | Org profile, community health defaults, governance, reusable workflows, and starter templates |
 
 ## What's in here
 
-```
-profile/README.md                     The org profile page shown at github.com/wiselead-oss
-.github/PULL_REQUEST_TEMPLATE.md      Default PR template
-.github/ISSUE_TEMPLATE/               Default issue forms + config
-.github/workflows/pr-guardian.yml     Reusable workflow (workflow_call), called by the tool repos
-workflow-templates/                   Starter workflows offered when adding Actions to a repo
-CONTRIBUTING.md  SECURITY.md  SUPPORT.md  CODE_OF_CONDUCT.md
+```text
+profile/README.md                     Public organization profile shown at github.com/wiselead-oss
+.github/PULL_REQUEST_TEMPLATE.md      Org-wide default PR template
+.github/ISSUE_TEMPLATE/               Org-wide default issue forms + config
+.github/dependabot.yml                Dependabot config for keeping shared Actions up to date
+.github/workflows/pr-guardian.yml     Reusable workflow (workflow_call), called by project repos
+.github/workflows/validate.yml        CI check that validates YAML/JSON templates in this repo
+workflow-templates/                   Starter workflows offered under Actions -> New workflow
+CODE_OF_CONDUCT.md                    Contributor Covenant v2.1
+CONTRIBUTING.md                       Org-wide contribution guide
+GOVERNANCE.md                         Principles, roles, decision-making, and repo lifecycle
+LICENSE                               Apache License 2.0 (for this repository's templates & docs)
+SECURITY.md                           Vulnerability reporting, safe harbor, and disclosure policy
+SUPPORT.md                            Where and how to get help
+TRADEMARKS.md                         Org-wide trademark guidelines
 ```
 
 ## How each part reaches the other repos
 
-They work in three different ways, which is worth knowing before wondering why an edit here
-didn't show up somewhere:
+They work in three different ways, which is worth knowing before wondering why an edit here didn't
+show up somewhere:
 
-**Community health files and templates are inherited, and a repo's own copy wins.** A repo with
-its own `CONTRIBUTING.md` or `.github/PULL_REQUEST_TEMPLATE.md` ignores the one here entirely —
-there is no merging. Most of the app repos override the PR template and the issue forms on
-purpose, because theirs ask about the specific way that app can hurt someone. The files here are
-the floor, not the ceiling.
+1. **Community health files and templates are inherited, and a repo's own copy wins.** A public
+   repo with its own `CONTRIBUTING.md`, `SECURITY.md`, or `.github/PULL_REQUEST_TEMPLATE.md`
+   replaces the one here entirely — GitHub does not merge them. App repos often override the PR
+   template and issue forms on purpose so they can ask about the specific way that app could hurt a
+   user's machine. The files here are the floor, not the ceiling.
 
-Note the sharp edge on `ISSUE_TEMPLATE/config.yml`: a repo that adds its own config to point at
-its own Discussions replaces this one wholesale, contact links included, so the security link has
-to be carried across by hand.
+   Watch the sharp edge on `ISSUE_TEMPLATE/config.yml`: a repo that adds its own config to point at
+   its own Discussions replaces this one wholesale, contact links included, so the security link
+   must be carried across explicitly.
 
-**The reusable workflow is called, not inherited.** A repo gets `pr-guardian` by having its own
-thin `.github/workflows/pr-guardian.yml` that does `uses: wiselead-oss/.github/.github/workflows/pr-guardian.yml@main`
-— the triggers and `permissions:` have to be declared by the caller, so that file can't be
-avoided. The starter workflow of the same name is exactly that caller, ready to commit. Because
-this repo is public, private repos in the org can call it.
+2. **Reusable workflows are called, not inherited.** A repo gets `pr-guardian` by adding a thin
+   `.github/workflows/pr-guardian.yml` that calls
+   `uses: wiselead-oss/.github/.github/workflows/pr-guardian.yml@main` — GitHub requires the caller
+   to declare triggers and `permissions:`. The starter workflow of the same name is that caller,
+   ready to commit. Because this repo is public, both public and incubating private repos in the
+   org can call it.
 
-**Starter workflows are offered, once.** `workflow-templates/` shows up under *Actions → New
-workflow* for repos in the org. They're a starting point that gets copied and edited — a later
-change here does not reach a repo that already copied one.
+3. **Starter workflows are copied once.** Files under `workflow-templates/` appear under
+   *Actions → New workflow* for repositories in `wiselead-oss`. They are copied into a repo and
+   customised there; later updates here do not automatically reach existing copies.
 
-## The private-repo caveat
+### Public vs. incubating repositories
 
-Default community health files only reach **public** repos. Most of this org is private, so
-`CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md` and the templates above
-currently apply to `pc-cleaner` and `power-helper` and nothing else.
-
-To cover the private repos, GitHub wants a **private** repository named `.github-private` in the
-same org, holding the same files. It's a second copy to keep in step, which is why it isn't done
-yet rather than an oversight. The reusable workflow is unaffected — that reaches every repo
-regardless of visibility.
-
-Also worth knowing: the "Question or general discussion" contact link points at org-level
-Discussions, which need turning on in org settings before it resolves.
+GitHub applies `.github` default community health files (`CONTRIBUTING.md`, `SECURITY.md`,
+`SUPPORT.md`, `CODE_OF_CONDUCT.md`, and fallback templates) to **public** repositories
+automatically. Repositories that start out privately while incubating (such as `remote-terminal`
+and `productive-desktop` prior to their first public release) inherit all of these defaults
+automatically the moment they are made public. Reusable workflows in `.github/workflows/` work for
+all repositories in the organization regardless of visibility.
 
 ## Starter workflows
 
-| | For |
+| Template | For |
 | --- | --- |
-| `.NET desktop CI` | The three-platform build-and-test used by the MAUI apps, with one aggregate check to require in branch protection. Set the project paths at the top. |
+| `.NET desktop CI` | Multi-platform build-and-test for .NET 10 MAUI desktop apps (Ubuntu, Windows, and pinned `xcode-27` macOS) with a single `All platforms green` aggregate check for branch protection. Set the project paths at the top. |
 | `.NET desktop release` | Tag-driven Velopack packaging and GitHub Release, including the manifest files the in-app updater reads back. |
-| `PR Guardian` | The thin caller for the shared merge workflow. |
+| `PR Guardian` | The thin caller for the shared auto-merge and PR status workflow. |
 
-The CI and release templates carry the project paths as `env:` at the top with placeholder values.
-They will not run until those are filled in — deliberately, since a template that silently builds
-the wrong thing is worse than one that fails immediately.
+The CI and release templates deliberately use placeholder project paths under `env:` at the top.
+They fail immediately until filled in — better than silently building the wrong project.
+
+## Onboarding a new OSS repository
+
+Before flipping an incubating repository public (or creating a new public repo in `wiselead-oss`),
+run through this checklist:
+
+- [ ] **Licence**: add a `LICENSE` file (Apache-2.0 or MIT; include `NOTICE` if Apache-2.0).
+- [ ] **README**: clear description, platforms supported, honest "Known gaps" section, build/test
+  commands, and all links pointing at `wiselead-oss/<repo>` (no stale personal-account links).
+- [ ] **Safety & UX**: `DESIGN.md` (for UI apps) and repo-specific issue/PR templates if the app
+  modifies system state (files, hardware, credentials, registry).
+- [ ] **CI & automation**: add `.github/workflows/ci.yml`, `.github/workflows/pr-guardian.yml`, and
+  `.github/dependabot.yml` (for `nuget` and `github-actions`).
+- [ ] **Security**: verify no secrets/tokens in git history, enable Private Vulnerability Reporting,
+  and ensure any repo-specific `ISSUE_TEMPLATE/config.yml` carries the `SECURITY.md` contact link.
+- [ ] **Discoverability**: set GitHub repository description, topics, enable Discussions (if wanted),
+  and add the repo to `profile/README.md` and the table above in `wiselead-oss/.github`.

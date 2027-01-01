@@ -1,52 +1,73 @@
-# Reporting a security problem
+# Security policy
 
-Please don't open a public issue for a vulnerability. Everything in this org is a desktop app that
-runs on someone's own machine, several of them elevated, and a public issue is a working exploit
-handed to anyone reading before there's a fix to install.
+Please do not open a public issue for a security vulnerability. Projects in
+[`wiselead-oss`](https://github.com/wiselead-oss) are desktop and mobile utilities that run directly
+on users' machines — several of them elevated, modifying files, hardware, or remote SSH sessions —
+so a public issue hands out a working exploit before a fix is available.
 
 ## How to report
 
-**Preferred:** open a private security advisory on the affected repository —
-*Security* → *Report a vulnerability*. It's a private thread with me, it keeps the whole
-discussion attached to the repo, and it can issue a CVE and a published advisory at the end if
-the finding warrants one.
+**Preferred:** open a private security advisory on the affected repository via GitHub's
+**Security** → **Report a vulnerability** button. It opens a private thread with the maintainers,
+keeps the fix attached to the repository, and lets us coordinate a published advisory and CVE if
+warranted.
 
-If that isn't available on the repo you're looking at, email **daraoladapo@outlook.com** with the
-repository name in the subject line.
+If private vulnerability reporting is not enabled on the repository you're looking at, email
+**daraoladapo@outlook.com** with the repository name in the subject line.
 
-Either way, useful things to include: what an attacker gets, the version and OS you found it on,
-and the smallest set of steps that shows it. A proof of concept is welcome but not required —
-don't sit on a report because you haven't finished weaponising it.
+Useful details to include:
+- What an attacker can achieve (impact)
+- Affected repository, version, and OS / platform
+- Minimal steps to reproduce
+
+A full proof of concept is welcome but not required — please report early rather than waiting to
+polish an exploit.
 
 ## What happens next
 
-These are single-maintainer projects, so this is a statement of intent rather than a support
-contract: I'll acknowledge within a week, tell you whether I agree it's a vulnerability and what
-I plan to do, and credit you in the release notes and advisory unless you'd rather I didn't.
+These projects are maintained on a best-effort volunteer basis, so these timelines are a commitment
+of intent rather than a commercial SLA:
 
-If I've gone quiet for two weeks, chase me — silence here is me being busy, not a decision.
+- **Acknowledgement:** within 7 days.
+- **Triage & fix plan:** once reproduced, we'll confirm severity and target release plan with you.
+- **Coordinated disclosure:** we follow a standard **90-day** coordinated disclosure window (shorter
+  if a fix ships sooner, or extended by mutual agreement if a fix requires upstream changes).
+- **Credit:** we will credit you in the release notes and published advisory unless you prefer to
+  remain anonymous.
+
+If you haven't heard back within 14 days, please send a reminder — silence means we're swamped, not
+ignoring your report.
+
+## Safe harbor
+
+We consider good-faith security research conducted against `wiselead-oss` software and repositories
+to be authorized and welcome. If you make a good-faith effort to avoid privacy violations, data
+destruction, or disruption to others, and report findings privately under this policy, we will not
+pursue legal action against you.
 
 ## What counts
 
-Worth reporting:
+Worth reporting privately:
 
-- Anything that gets code running as another user, or as admin/root, that shouldn't.
-- A path that writes or deletes outside where the tool says it operates, or that can be steered
-  there by a crafted filename, symlink, junction or config value.
-- Anything that leaves a machine less secure than it found it — a permission loosened, a
-  protection disabled, an elevated task left registered after uninstall.
-- An update or installer path that can be made to fetch or run something it shouldn't.
-- A secret, token or credential committed to any of these repos. Report it even if it looks
-  expired or scoped to nothing.
+- Privilege escalation or code execution as another user or as administrator / root.
+- File deletion or writes outside documented locations, including via crafted filenames, symlinks,
+  junctions, mount points, or configuration values.
+- Credential, SSH key, OAuth token, or secret leakage (e.g., plaintext leaks, missed transcript
+  redaction, or weakened host-key verification).
+- Leaving a machine less secure than it was found (weakened permissions, disabled protections, or
+  orphaned elevated scheduled tasks after uninstall).
+- Installer or auto-update issues that could fetch, verify, or execute tampered binaries.
+- Any secret, API token, or private key committed to any `wiselead-oss` repository (even if it looks
+  expired or scoped).
 
-Not really security, but still worth an ordinary issue:
+Better filed as a regular issue:
 
-- The app needing admin rights to do something and failing without them. That's usually a known
-  gap, documented in the repo's README.
-- A tool deleting or changing something it shouldn't as a plain bug rather than something an
-  attacker can steer. File it as a bug — those forms are triaged first anyway.
+- An app needing administrator rights for a documented OS capability and failing gracefully without
+  them.
+- Ordinary bugs without an attacker-controlled security boundary (though data-loss and
+  stranded-hardware bugs are still triaged first — use the dedicated forms where available).
 
 ## Supported versions
 
-The latest release of each tool. These are small projects on a rolling release; there are no
-maintained older branches to backport to, so the fix ships as a new version.
+The latest release of each project. These are small tools on a rolling release cadence without
+long-term maintenance branches, so security fixes ship in the next release.

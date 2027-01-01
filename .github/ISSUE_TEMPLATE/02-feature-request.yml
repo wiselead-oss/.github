@@ -6,15 +6,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Worth knowing before you write: everything in this org is free with no paid tier, so "people would pay for this" is never the argument that lands. The one that does is that it saves someone real time, or stops them losing something.
+        Worth knowing before you write: everything in `wiselead-oss` is free and open source with no paid tier, so "people would pay for this" is never the argument that lands. The one that does is that it saves someone real time or stops them losing something.
 
-        These are also small, single-maintainer tools. A request that keeps the tool small is far more likely to happen than one that turns it into a suite.
+        These are focused, volunteer-maintained tools. A request that keeps the tool small and sharp is far more likely to land than one that turns it into a suite.
 
   - type: textarea
     id: problem
     attributes:
       label: What problem does this solve?
-      description: Describe the situation you're in, not the feature you have in mind. The best solution often isn't the first one either of us thinks of.
+      description: Describe the situation you're in, not just the feature you have in mind. The best solution often isn't the first one any of us thinks of.
     validations:
       required: true
 
@@ -39,8 +39,10 @@ body:
       options:
         - Windows
         - macOS
-        - Both
         - Linux
+        - Android
+        - iOS
+        - Multiple / All platforms
     validations:
       required: true
 
@@ -50,4 +52,4 @@ body:
       label: Scope check
       options:
         - label: I've searched existing issues for the same idea.
-        - label: I've checked the repo's README — Linux support and platform gaps are usually tracked there rather than per-feature.
+        - label: I've checked the repo's README — platform support and known gaps are tracked there rather than per-feature.
